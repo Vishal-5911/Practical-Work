@@ -1,4 +1,4 @@
-// Sort a pre-populated array using merge sort and print original + sorted array.
+// Write a program to sort an array using merge sort.
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -9,21 +9,24 @@ void merge(int arr[], int left, int mid, int right) {
 
     int *L = malloc((size_t)n1 * sizeof(int));
     int *R = malloc((size_t)n2 * sizeof(int));
+
     if (L == NULL || R == NULL) {
         perror("malloc failed");
         free(L);
         free(R);
-        return;
+        exit(EXIT_FAILURE);
     }
 
     for (int i = 0; i < n1; i++) {
         L[i] = arr[left + i];
     }
+
     for (int j = 0; j < n2; j++) {
         R[j] = arr[mid + 1 + j];
     }
 
     int i = 0, j = 0, k = left;
+
     while (i < n1 && j < n2) {
         if (L[i] <= R[j]) {
             arr[k++] = L[i++];
@@ -55,9 +58,8 @@ void mergeSort(int arr[], int left, int right) {
     merge(arr, left, mid, right);
 }
 
-void printArray(const char *label, const int arr[], int n) {
-    printf("%s", label);
-    for (int i = 0; i < n; i++) {
+void printArray(const int arr[], int size) {
+    for (int i = 0; i < size; i++) {
         printf("%d ", arr[i]);
     }
     printf("\n");
@@ -65,11 +67,14 @@ void printArray(const char *label, const int arr[], int n) {
 
 int main(void) {
     int arr[] = {38, 27, 43, 3, 9, 82, 10};
-    int n = sizeof(arr) / sizeof(arr[0]);
+    int size = sizeof(arr) / sizeof(arr[0]);
 
-    printArray("Original array: ", arr, n);
-    mergeSort(arr, 0, n - 1);
-    printArray("Sorted array: ", arr, n);
+    printf("Original array:\n");
+    printArray(arr, size);
 
+    mergeSort(arr, 0, size - 1);
+
+    printf("Sorted array:\n");
+    printArray(arr, size);
     return 0;
-}    
+}

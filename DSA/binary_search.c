@@ -1,39 +1,45 @@
+// Write a program to do a binary search in an array.
 
 #include <stdio.h>
+#include <stdlib.h>
 
-int main()
-{
-    int a[] = {10, 20, 30, 40, 50};
-    int key, low, high, mid;
+int binarySearch(const int arr[], int size, int key) {
+    int low = 0;
+    int high = size - 1;
 
-    printf("Array elements: 10 20 30 40 50");
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
 
-    printf("\nEnter element to search: ");
-    scanf("%d", &key);
-
-    low = 0;
-    high = 4;
-
-    while(low <= high)
-    {
-        mid = (low + high) / 2;
-
-        if(a[mid] == key)
-        {
-            printf("Element found at position %d", mid + 1);
-            return 0;
-        }
-        else if(a[mid] < key)
-        {
+        if (arr[mid] == key) {
+            return mid;
+        } else if (arr[mid] < key) {
             low = mid + 1;
-        }
-        else
-        {
+        } else {
             high = mid - 1;
         }
     }
 
-    printf("Element not found");
+    return -1;
+}
+
+int main(void) {
+    int arr[] = {5, 9, 10, 24, 31, 33, 56, 99};
+    int size = sizeof(arr) / sizeof(arr[0]);
+    int key;
+
+    printf("Enter the number you have to search: ");
+    if (scanf("%d", &key) != 1) {
+        return 1;
+    }
+
+    int index = binarySearch(arr, size, key);
+
+    if (index != -1) {
+        printf("The %d found at %d index\n", key, index);
+    } else {
+        printf("%d not found in the array\n", key);
+        return main(); // Restart the program if the key is not found
+    }
 
     return 0;
 }
