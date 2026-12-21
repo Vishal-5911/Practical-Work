@@ -1,3 +1,4 @@
+// Write a program to implement stack using array list with push() & pop() operation.
 
 #include <stdio.h>
 #include <stdlib.h>
